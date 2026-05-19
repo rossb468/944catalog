@@ -1,0 +1,127 @@
+/* ============================================================
+   Porsche 944 Parts Catalog — Theme Overrides
+   ============================================================
+   HOW TO USE:
+     Option A — Theme Editor (recommended):
+       Open the catalog → click 🎨 in the top bar → adjust
+       values live → click "↓ theme.css" → replace this file.
+
+     Option B — Edit directly:
+       Uncomment any variable below, change its value, then
+       run:  python3 build_final.py
+
+   Variables defined here OVERRIDE the built-in defaults and
+   are NEVER overwritten by the build script.
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     SURFACE COLORS
+     Controls the dark-mode background layer stack.
+     --bg      : outermost page background
+     --s1      : base card / panel surface (1 step above bg)
+     --s2      : slightly lifted surface (row hovers, headers)
+     --s3      : highest lifted surface (active states)
+     --bd      : border / divider color
+     --topbar-bg: top navigation bar background
+     ---------------------------------------------------------- */
+  /* --bg:         #0f0f0f; */
+  /* --s1:         #1a1a1a; */
+  /* --s2:         #242424; */
+  /* --s3:         #2e2e2e; */
+  /* --bd:         #333333; */
+  /* --topbar-bg:  #111111; */
+
+  /* ----------------------------------------------------------
+     TEXT COLORS
+     --t1 : primary text (labels, headings, important values)
+     --t2 : secondary text (sub-labels, captions, metadata)
+     --t3 : muted text (disabled, hints, placeholders)
+     ---------------------------------------------------------- */
+  /* --t1: #e8e8e8; */
+  /* --t2: #b8b8b8; */
+  /* --t3: #909090; */
+
+  /* ----------------------------------------------------------
+     ACCENT COLORS
+     --red / --rdl / --rdk : primary red accent (light / dark)
+       Used for: active nav, highlights, hover borders, badges
+     --gold : part numbers, illustration IDs, monospace values
+     --bll  : model compatibility text, info links
+     ---------------------------------------------------------- */
+  /* --red: #c0392b; */
+  /* --rdl: #e74c3c; */
+  /* --rdk: #922b21; */
+  /* --gold: #d4a017; */
+  /* --bll: #3498db; */
+
+  /* ----------------------------------------------------------
+     DIAGRAM BACKGROUND
+     The white backdrop behind illustration diagrams.
+     Change only if using diagrams with transparent backgrounds.
+     ---------------------------------------------------------- */
+  /* --diagram-bg: #ffffff; */
+
+  /* ----------------------------------------------------------
+     BODY FONT
+     --font-body : font stack for all body text
+     --fz-body   : base font size
+     --fw-body   : base font weight (400 = regular)
+     --fs-body   : base font style (normal / italic)
+     ---------------------------------------------------------- */
+  /* --font-body: system-ui, -apple-system, sans-serif; */
+  /* --fz-body:   14px; */
+  /* --fw-body:   400; */
+  /* --fs-body:   normal; */
+
+  /* ----------------------------------------------------------
+     MONOSPACE FONT
+     Used for part numbers, illustration IDs, position numbers.
+     ---------------------------------------------------------- */
+  /* --mono: 'Courier New', monospace; */
+
+  /* ----------------------------------------------------------
+     PART NUMBER TEXT
+     --fz-pnum : font size for part numbers in the parts table
+     --fw-pnum : font weight for part numbers
+     ---------------------------------------------------------- */
+  /* --fz-pnum: 12px; */
+  /* --fw-pnum: 400; */
+
+  /* ----------------------------------------------------------
+     TABLE FONT SIZE
+     Applies to both the parts table and the browse-all table.
+     ---------------------------------------------------------- */
+  /* --fz-table: 12px; */
+
+  /* ----------------------------------------------------------
+     SIDEBAR FONT SIZE
+     Controls section and item labels in the left nav.
+     ---------------------------------------------------------- */
+  /* --fz-sidebar: 12px; */
+
+  /* ----------------------------------------------------------
+     ILLUSTRATION HEADING
+     The title displayed above the parts table when an
+     illustration is open.
+     ---------------------------------------------------------- */
+  /* --fz-heading: 16px; */
+  /* --fw-heading: 800; */
+
+  /* ----------------------------------------------------------
+     BRAND / LOGO
+     The "Porsche 944" wordmark in the top-left corner.
+     ---------------------------------------------------------- */
+  /* --fz-brand: 14px; */
+  /* --fw-brand: 700; */
+
+  /* ----------------------------------------------------------
+     SHAPE & LAYOUT
+     --radius : border-radius applied to buttons, cards, badges
+     --sw     : sidebar width in pixels (160–440 range)
+     ---------------------------------------------------------- */
+  /* --radius: 6px; */
+  /* --sw:     272px; */
+
+}
