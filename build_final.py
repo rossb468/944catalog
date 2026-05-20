@@ -16,7 +16,7 @@ HTML = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Porsche 944 — Master Parts Database</title>
 <style>
 :root{
@@ -42,7 +42,7 @@ HTML = r"""<!DOCTYPE html>
 }
 /*THEME_CSS*/
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--t1);font-family:var(--font-body);font-size:var(--fz-body);font-weight:var(--fw-body);font-style:var(--fs-body);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+body{background:var(--bg);color:var(--t1);font-family:var(--font-body);font-size:var(--fz-body);font-weight:var(--fw-body);font-style:var(--fs-body);display:flex;flex-direction:column;height:100vh;height:100svh;overflow:hidden;-webkit-tap-highlight-color:transparent}
 
 /* ── TOPBAR ── */
 #topbar{height:var(--th);background:var(--topbar-bg);border-bottom:2px solid var(--red);display:flex;align-items:center;gap:12px;padding:0 16px;flex-shrink:0;z-index:100}
@@ -110,9 +110,9 @@ body{background:var(--bg);color:var(--t1);font-family:var(--font-body);font-size
 #ill-diagram-col{border-bottom:1px solid var(--bd);overflow:hidden;line-height:0}
 #ill-diagram-col img{width:100%;height:auto;display:block}
 #ill-diagram-col .ill-diagram-missing{padding:24px;color:var(--t3);font-size:12px;text-align:center;line-height:1.4}
-#ill-parts-wrap{}
+#ill-parts-wrap{padding:14px 16px 24px}
 /* Wide: header spans full width; diagram left, parts right */
-@media(min-width:860px){
+@media(min-width:1100px){
   #ill-layout{display:grid;grid-template-areas:"header header" "diag parts";grid-template-columns:1fr 800px;grid-template-rows:auto 1fr;align-items:start}
   #ill-header-wrap{grid-area:header;padding:18px 24px 16px;border-bottom:1px solid var(--bd)}
   #ill-diagram-col{grid-area:diag;border-right:1px solid var(--bd);border-bottom:none;align-self:start}
@@ -209,6 +209,38 @@ tr.highlight-part td{animation:part-highlight 2.5s ease-out forwards}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
 ::-webkit-scrollbar-thumb:hover{background:#444}
+/* hide custom scrollbars on touch devices */
+@media(pointer:coarse){::-webkit-scrollbar{width:0;height:0}}
+
+/* ── RESPONSIVE ── */
+/* Tablet (≤900px): full-width search, hide nav button, tighten search pane */
+@media(max-width:900px){
+  #search-wrap{max-width:none}
+  .nav-area{display:none}
+  #search-pane{padding:14px}
+}
+/* Mobile (≤600px): compact topbar, condensed browse tree, touch-friendly targets */
+@media(max-width:600px){
+  :root{--th:48px;--fz-heading:15px}
+  #topbar{padding:0 10px;gap:8px}
+  .brand p{display:none}
+  .nav-divider{display:none}
+  #gsearch{font-size:16px} /* prevents iOS zoom-on-focus */
+  .browse-pane-header{padding:9px 14px 8px;font-size:10px;flex-wrap:wrap;gap:4px}
+  .browse-pane-header kbd{display:none}
+  .nav-group-header{padding:13px 14px;font-size:16px;gap:10px;min-height:44px}
+  .nav-group-number{font-size:13px;padding:2px 8px;min-width:28px}
+  .nav-section-header{padding:10px 14px 10px 42px;font-size:14px;min-height:44px}
+  .nav-section-number{font-size:12px;padding:1px 5px;min-width:26px}
+  .nav-section-item.open .ill-list{grid-template-columns:1fr;padding:8px 14px 12px 42px;gap:5px}
+  .ill-lnk{padding:10px 12px;font-size:13px;min-height:44px}
+  #search-pane{padding:10px}
+  #ill-header-wrap{padding:12px 14px 10px}
+  #ill-parts-wrap{padding:10px 0 20px}
+  .parts-table-wrap{-webkit-overflow-scrolling:touch}
+  .ill-nav-btns{margin-top:10px;padding-top:10px}
+  .empty{padding:36px 16px}
+}
 </style>
 </head>
 <body>
@@ -636,6 +668,7 @@ function renderPartsTable(illId, ill, query){
     if(!byPos[pos]){byPos[pos]=[];posOrder.push(pos);}
     byPos[pos].push([desc,variants]);
   }
+  posOrder.sort((a,b)=>parseFloat(a)-parseFloat(b));
 
   for(const pos of posOrder){
     const descGroups=byPos[pos];
@@ -786,6 +819,7 @@ function doSearch(query){
       byPos[pos].push({desc, variants:matchingVariants});
       matchCount+=matchingVariants.length;
     }
+    posOrder.sort((a,b)=>parseFloat(a)-parseFloat(b));
     if(posOrder.length) grouped[illId]={byPos,posOrder,matchCount};
   }
 
@@ -929,6 +963,15 @@ function xrefOpen(pnum){
     doSearch(pnum);
   }
 }
+
+// ── TABLE ROW CLICK / TAP ─────────────────────────────────────────────────────
+document.getElementById('content').addEventListener('click',function(e){
+  const tr=e.target.closest('tr[data-pnum]');
+  if(!tr) return;
+  // Don't intercept clicks on part-number spans, links, or buttons (they have their own handlers)
+  if(e.target.closest('.part-number,.old-part-number,a,button')) return;
+  xrefOpen(tr.dataset.pnum);
+});
 
 // ── TABLE KEYBOARD NAVIGATION ─────────────────────────────────────────────────
 document.getElementById('content').addEventListener('keydown',function(e){
