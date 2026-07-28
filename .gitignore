@@ -1,0 +1,6 @@
+# macOS
+.DS_Store
+
+# Finder / iCloud duplicate copies
+* 2.*
+*\ 2
